@@ -127,3 +127,4 @@ Osei
 Pinard
 vcpkg
 Xu
+zypper

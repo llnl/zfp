@@ -35,6 +35,8 @@ provides basic usage for some common package managers:
   +------------------+-----------------+--------------------------------------+
   | Fedora           | dnf             | ``sudo dnf install zfp``             |
   +------------------+-----------------+--------------------------------------+
+  | openSUSE         | zypper          | ``sudo zypper install zfp``          |
+  +------------------+-----------------+--------------------------------------+
   | Red Hat          | yum             | ``sudo yum install zfp``             |
   +------------------+-----------------+--------------------------------------+
   | Ubuntu           | apt             | ``sudo apt install zfp``             |
