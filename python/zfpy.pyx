@@ -180,7 +180,7 @@ cpdef bytes compress_numpy(
     cdef zfp_field* field = _init_field(arr)
     cdef zfp_stream* stream = zfp_stream_open(NULL)
 
-    cdef zfp_type ztype = zfp_type_none
+    cdef zfp_type ztype = zfp_field_type(field)
     cdef int ndim = arr.ndim
     _set_compression_mode(stream, ztype, ndim, tolerance, rate, precision)
 
@@ -257,7 +257,8 @@ cdef _set_compression_mode(
     if tolerance >= 0:
         zfp_stream_set_accuracy(stream, tolerance)
     elif rate >= 0:
-        zfp_stream_set_rate(stream, rate, ztype, ndim, 0)
+        if (zfp_stream_set_rate(stream, rate, ztype, ndim, 0) <= 0):
+            raise ValueError("Failed to set rate")
     elif precision >= 0:
         zfp_stream_set_precision(stream, precision)
     else:
