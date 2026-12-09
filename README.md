@@ -3,6 +3,7 @@ ZFP
 [![GitHub Actions Test Status](https://github.com/LLNL/zfp/actions/workflows/tests.yml/badge.svg)](https://github.com/LLNL/zfp/actions/workflows/tests.yml)
 [![Documentation Status](https://readthedocs.org/projects/zfp/badge/?version=release1.0.1)](https://zfp.readthedocs.io/en/release1.0.1/)
 [![Code Coverage](https://codecov.io/gh/LLNL/zfp/branch/develop/graph/badge.svg?token=jqvMVvgRQ9)](https://codecov.io/gh/LLNL/zfp)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24986662.svg)](https://doi.org/10.5281/zenodo.24986662)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16409/badge)](https://www.bestpractices.dev/projects/16409)
 [![R&D100 - Winner](https://img.shields.io/badge/R%26D100-Winner-gold)](https://www.rdworldonline.com/rd-100-winners-for-2023-are-announced-2/)
 
