@@ -210,6 +210,50 @@ _t1(decode_few_ints, UInt)(bitstream* restrict_ stream, uint maxbits, uint maxpr
   for (i = 0; i < size; i++)
     data[i] = 0;
 
+  if (wsize < 32) {
+    /*
+    ** With narrow bitstream words (8- or 16-bit), stream_read_bits and
+    ** stream_skip_zeros refill frequently and add overhead on short fixed-rate
+    ** blocks; keep the compact single-loop decoder.
+    */
+    for (k = intprec, m = n = 0; bits && (m = 0, k-- > kmin);) {
+      /* step 1: decode first n bits of bit plane #k */
+      m = MIN(n, bits);
+      bits -= m;
+      x = stream_read_bits(&s, m);
+      /* step 2: unary run-length decode remainder of bit plane */
+      for (; bits && n < size; n++, m = n) {
+        bits--;
+        if (stream_read_bit(&s)) {
+          /* positive group test; scan for next one-bit */
+          for (; bits && n < size - 1; n++) {
+            bits--;
+            if (stream_read_bit(&s))
+              break;
+          }
+          /* set bit and continue decoding bit plane */
+          x += (uint64)1 << n;
+        }
+        else {
+          /* negative group test; done with bit plane */
+          m = size;
+          break;
+        }
+      }
+      /* step 3: deposit bit plane from x */
+      for (i = 0; x; i++, x >>= 1)
+        data[i] += (UInt)(x & 1u) << k;
+    }
+
+#if ZFP_ROUNDING_MODE == ZFP_ROUND_LAST
+    /* bias values to achieve proper rounding */
+    _t1(inv_round, UInt)(data, size, m, intprec - k);
+#endif
+
+    *stream = s;
+    return maxbits - bits;
+  }
+
   /* phase 1: skip leading zero bit planes */
   if (bits && k > kmin) {
     uint max_skip = MIN(k - kmin, bits);
