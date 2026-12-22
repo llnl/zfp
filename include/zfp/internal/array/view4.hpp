@@ -659,7 +659,9 @@ protected:
     size_t xmin = std::max(offset +    0, 4 * (bmin + (bmax - bmin) * (index + 0) / count));
     size_t xmax = std::min(offset + size, 4 * (bmin + (bmax - bmin) * (index + 1) / count));
     offset = xmin;
-    size = xmax - xmin;
+    // pieces that contain no blocks are empty (xmax may be less than xmin when
+    // offset is not block aligned)
+    size = xmax > xmin ? xmax - xmin : 0;
   }
 
   // mutator

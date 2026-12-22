@@ -487,3 +487,30 @@ TEST_F(ARRAY_DIMS_SCALAR_TEST_VIEWS, given_privateView_when_partitionWithLimitOn
   EXPECT_EQ(lenX, v3.size_x());
   EXPECT_EQ(lenZ, v3.size_z());
 }
+
+TEST_F(ARRAY_DIMS_SCALAR_TEST_VIEWS, given_unalignedPrivateView_when_partitionIntoMorePiecesThanBlocks_then_emptyPiecesHaveZeroSize)
+{
+  /* view of 3 elements along x starting mid-block at x = 5 (one block) */
+  const size_t viewOffset = 5;
+  const size_t viewLen = 3;
+  const size_t count = 3;
+  size_t total = 0;
+
+  for (size_t i = 0; i < count; i++) {
+    ZFP_ARRAY_TYPE::private_view v(&arr, 5, 0, 0, 3, 1, 1);
+    v.partition(i, count);
+
+    /* each piece must lie within the original view */
+    size_t offset = v.global_x(0);
+    size_t len = v.size_x();
+    EXPECT_LE(len, viewLen);
+    EXPECT_LE(viewOffset, offset);
+    EXPECT_LE(offset + len, viewOffset + viewLen);
+    EXPECT_EQ(1u, v.size_y());
+    EXPECT_EQ(1u, v.size_z());
+    total += len;
+  }
+
+  /* pieces must exactly cover the view */
+  EXPECT_EQ(viewLen, total);
+}
