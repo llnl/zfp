@@ -866,7 +866,11 @@ zfp_stream_set_rate(zfp_stream* zfp, double rate, zfp_type type, uint dims, zfp_
   const uint n = 1u << (2 * dims);
   uint bits = (uint)floor(n * rate + 0.5);
 
+  /* for floating types, ensure enough storage for empty flag and common exponent */
   switch (type) {
+    case zfp_type_int32:
+    case zfp_type_int64:
+      break;
     case zfp_type_float:
       bits = MAX(bits, 1 + 8u);
       break;
@@ -874,7 +878,8 @@ zfp_stream_set_rate(zfp_stream* zfp, double rate, zfp_type type, uint dims, zfp_
       bits = MAX(bits, 1 + 11u);
       break;
     default:
-      break;
+      /* fail on unknown scalar type */
+      return 0;
   }
 
   /* for write random access, round up to next multiple of stream word size */

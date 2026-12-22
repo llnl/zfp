@@ -600,8 +600,9 @@ Compression Parameters
   Boolean *align* should be :code:`zfp_true` if
   :ref:`word alignment <q-portability>` is needed, e.g., to support random
   access writes of blocks for |zfp|'s :ref:`compressed arrays <arrays>`.
-  Such alignment may further constrain the rate.  The closest supported rate
-  is returned, which may differ from the requested rate.
+  Such alignment may further constrain the rate.  On success, the closest
+  supported rate is returned, which may differ from the requested rate;
+  zero is returned on failure.
 
 ----
 

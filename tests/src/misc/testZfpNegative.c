@@ -124,6 +124,19 @@ given_null_field_data_pointer_when_decompress_expect_failure(void **state)
   zfp_field_free(field);
 }
 
+static void
+given_no_scalar_type_when_set_rate_expect_failure(void **state)
+{
+  zfp_field* field = zfp_field_3d(NULL, zfp_type_float, 3, 4, 5);
+  zfp_stream* zfp = open_stream(field);
+
+  /* expect failure (zero return value) when scalar type is none */
+  assert_double_equal(zfp_stream_set_rate(zfp, 16.0, zfp_type_none, 3, zfp_false), 0.0, 1e-6);
+
+  close_stream(zfp);
+  zfp_field_free(field);
+}
+
 int main()
 {
   /* negative unit tests that exercise invalid inputs */
@@ -134,6 +147,7 @@ int main()
     cmocka_unit_test(given_empty_field_when_decompress_expect_failure),
     cmocka_unit_test(given_null_field_data_pointer_when_compress_expect_failure),
     cmocka_unit_test(given_null_field_data_pointer_when_decompress_expect_failure),
+    cmocka_unit_test(given_no_scalar_type_when_set_rate_expect_failure),
   };
 
   return cmocka_run_group_tests(tests, NULL, NULL);
