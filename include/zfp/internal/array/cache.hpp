@@ -161,7 +161,7 @@ public:
     uint j = secondary(x);
     if (tag[j].index() == x) {
       if (write)
-        tag[i].mark();
+        tag[j].mark();
       return line + j;
     }
 #endif

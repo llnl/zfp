@@ -4,3 +4,8 @@ if(ZFP_WITH_ALIGNED_ALLOC)
   target_compile_definitions(testAlignedMemory PRIVATE ${zfp_compressed_array_defs})
   add_test(NAME testAlignedMemory COMMAND testAlignedMemory)
 endif()
+
+add_executable(testCacheTwoWay testCacheTwoWay.cpp)
+target_link_libraries(testCacheTwoWay gtest gtest_main zfp)
+target_compile_definitions(testCacheTwoWay PRIVATE ${zfp_compressed_array_defs})
+add_test(NAME testCacheTwoWay COMMAND testCacheTwoWay)
