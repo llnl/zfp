@@ -28,6 +28,7 @@ Change Log
 - #321: Header limits 1D arrays to 2^32 elements when 2^48 are supported.
 - #322: Incorrect handling of empty fields with all-zero dimensions.
 - #328: `compress_numpy` does not pass correct type to `zfp_stream_set_rate()`.
+- #333: Mark correct cache line dirty when using `ZFP_WITH_CACHE_TWOWAY`.
 
 ---
 
