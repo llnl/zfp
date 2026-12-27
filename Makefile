@@ -4,7 +4,6 @@ include Config
 MAKEFLAGS += --no-print-directory
 
 # installation prefix; set on command line, e.g., "make install PREFIX=$HOME/zfp"
-locations; use we.g. "make install PREFIX=$HOME/zfp"
 PREFIX ?= /usr/local
 INCLUDEDIR = $(PREFIX)/include
 LIBDIR = $(PREFIX)/lib
@@ -48,7 +47,7 @@ clean:
 
 
 # install headers, libraries, and zfp executable
-install:
+install: all
 	install -d $(DESTDIR)$(INCLUDEDIR) $(DESTDIR)$(LIBDIR)
 	cp -R include/. $(DESTDIR)$(INCLUDEDIR)/
 	install -m 644 lib/$(LIBZFP) $(DESTDIR)$(LIBDIR)/
