@@ -3,6 +3,13 @@ include Config
 
 MAKEFLAGS += --no-print-directory
 
+# installation prefix; set on command line, e.g., "make install PREFIX=$HOME/zfp"
+locations; use we.g. "make install PREFIX=$HOME/zfp"
+PREFIX ?= /usr/local
+INCLUDEDIR = $(PREFIX)/include
+LIBDIR = $(PREFIX)/lib
+BINDIR = $(PREFIX)/bin
+
 
 # default: build all targets enabled in Config
 all:
@@ -38,3 +45,17 @@ clean:
 	@cd utils; $(MAKE) clean
 	@cd tests; $(MAKE) clean
 	@cd examples; $(MAKE) clean
+
+
+# install headers, libraries, and zfp executable
+install:
+	install -d $(DESTDIR)$(INCLUDEDIR) $(DESTDIR)$(LIBDIR)
+	cp -R include/. $(DESTDIR)$(INCLUDEDIR)/
+	install -m 644 lib/$(LIBZFP) $(DESTDIR)$(LIBDIR)/
+ifneq ($(BUILD_CFP),0)
+	install -m 644 lib/$(LIBCFP) $(DESTDIR)$(LIBDIR)/
+endif
+ifneq ($(BUILD_UTILITIES),0)
+	install -d $(DESTDIR)$(BINDIR)
+	install -m 755 bin/zfp $(DESTDIR)$(BINDIR)/
+endif
