@@ -1,5 +1,7 @@
 include ../Config
 
+.PHONY: all clean test
+
 BINDIR = ../bin
 TARGETS = $(BINDIR)/testzfp $(BINDIR)/testviews
 INCS = -I../include

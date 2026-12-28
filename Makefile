@@ -1,6 +1,8 @@
 # see Config file for compile-time settings
 include Config
 
+.PHONY: all clean install test
+
 MAKEFLAGS += --no-print-directory
 
 # installation prefix; set on command line, e.g., "make install PREFIX=$HOME/zfp"

@@ -1,5 +1,6 @@
 include ../Config
 
+.PHONY: clean shared static
 .SUFFIXES: .f90
 
 LIBDIR = ../lib

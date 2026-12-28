@@ -1,5 +1,7 @@
 include ../Config
 
+.PHONY: all clean
+
 TARGET = ../bin/zfp
 INCS = -I../include
 LIBS = -L../lib -lzfp $(LDFLAGS) -lm
