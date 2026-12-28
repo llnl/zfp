@@ -125,6 +125,20 @@ command-line utility.  To enable OpenMP parallel compression, type::
 
     gmake ZFP_WITH_OPENMP=1
 
+To install the include files and binaries, type::
+
+    gmake install
+
+The main ``Makefile`` also supports specifying the installation directory via
+`PREFIX <https://www.gnu.org/software/make/manual/html_node/Directory-Variables.html>`__
+and, for staged installations,
+`DESTDIR <https://www.gnu.org/software/make/manual/html_node/DESTDIR.html>`__,
+e.g.::
+
+    gmake install DESTDIR=/tmp/stage PREFIX=/usr/local
+
+which installs zfp under `/tmp/stage/usr/local`.
+
 .. note::
   GNU builds expose only limited functionality of |zfp|.  For instance,
   CUDA and Python support are not included.  For full functionality,

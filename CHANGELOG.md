@@ -20,6 +20,7 @@ Change Log
 
 ### Fixed
 
+- #172: `install` target missing from GNU Makefile.
 - #241: Signed left shifts, integer overflow invoke undefined behavior.
 - #270: Overflow of maximum stream size when `size_t` is 32 bits.
 - #317: `zfpy.compress_numpy()` does not support broadcast or unaligned arrays,
