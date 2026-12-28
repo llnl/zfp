@@ -23,6 +23,7 @@ Change Log
 - #172: `install` target missing from GNU Makefile.
 - #241: Signed left shifts, integer overflow invoke undefined behavior.
 - #270: Overflow of maximum stream size when `size_t` is 32 bits.
+- #310: `distutils` deprecated since Python 3.12.
 - #317: `zfpy.compress_numpy()` does not support broadcast or unaligned arrays,
   which now cause `ValueError` to be raised.
 - #320: Incorrect handling of 1D contiguous arrays with 2^32 or more values.
