@@ -53,7 +53,7 @@ jobs:
           lcov_cobertura ${{github.workspace}}/build/coverage.info -d -o ${{github.workspace}}/build/coverage.xml
 
       - name: Upload Report to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v5
         with:
           gcov_executable: gcov-13
           files: ${{github.workspace}}/build/coverage.xml
