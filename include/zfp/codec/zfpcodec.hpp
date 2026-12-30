@@ -127,7 +127,9 @@ protected:
   // deep copy
   void deep_copy(const zfp_base& codec)
   {
-    stream = zfp_stream_open(0);
+    // reuse this codec's zfp stream rather than leaking it; the bit stream
+    // is not shared with the source and must be reopened by the caller
+    close();
     *stream = *codec.stream;
     stream->stream = 0;
 #ifdef _OPENMP
