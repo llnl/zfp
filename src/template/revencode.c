@@ -36,20 +36,11 @@ _t1(rev_fwd_lift, Int)(Int* p, ptrdiff_t s)
 static uint
 _t1(rev_precision, UInt)(const UInt* block, uint n)
 {
-  uint p = 0;
-  uint s;
   /* compute bitwise OR of all values */
   UInt m = 0;
   while (n--)
     m |= *block++;
-  /* count trailing zeros via binary search */
-  for (s = (uint)(CHAR_BIT * sizeof(UInt)); m; s /= 2)
-    if ((UInt)(m << (s - 1))) {
-      m <<= s - 1;
-      m <<= 1;
-      p += s;
-    }
-  return p;
+  return m ? (uint)(CHAR_BIT * sizeof(UInt)) - _t1(zfp_ctz, UInt)(m) : 0;
 }
 
 /* encode block of integers using reversible algorithm */
