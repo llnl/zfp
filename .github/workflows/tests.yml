@@ -172,6 +172,7 @@ jobs:
           architecture: ${{matrix.platform}}
 
       - name: Install zfpy dependencies
+        shell: pwsh # avoid GNU linker when installing package from source
         run: |
           python -m pip install cython
           python -m pip install oldest-supported-numpy
