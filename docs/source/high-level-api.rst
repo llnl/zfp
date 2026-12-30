@@ -562,7 +562,8 @@ Compressed Stream
   number of bytes is known, as returned by :c:func:`zfp_compress`.
 
   This function returns zero if the size exceeds what can be represented in
-  a :code:`size_t`.
+  a ``size_t``.  Otherwise, the returned size is a multiple of the
+  configured :ref:`word size <word-size>` (1, 2, 4, or 8 bytes).
 
 
 .. _hl-func-stream:
@@ -599,8 +600,9 @@ Compression Parameters
   Boolean *align* should be :code:`zfp_true` if
   :ref:`word alignment <q-portability>` is needed, e.g., to support random
   access writes of blocks for |zfp|'s :ref:`compressed arrays <arrays>`.
-  Such alignment may further constrain the rate.  The closest supported rate
-  is returned, which may differ from the requested rate.
+  Such alignment may further constrain the rate.  On success, the closest
+  supported rate is returned, which may differ from the requested rate;
+  zero is returned on failure.
 
 ----
 

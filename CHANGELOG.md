@@ -10,12 +10,27 @@ Change Log
 - A new code example, `chunk`, shows how to perform (de)compression in chunks.
 - A new utility function `zfp_block_maximum_size()` returns maximum block size
   for given scalar type, dimensionality, and compression mode.
-- `zfpy.__version__` for straightfoward access to the zfp version string in Python.
+- `zfpy.__version__` for straightfoward access to the zfp version string in
+  Python.
+- CMake installs now include a pkg-config file, `zfp.pc`.
+
+### Changed
+
+- zfpy now requires NumPy 1.13.3 or later to address certain vulnerabilities.
 
 ### Fixed
 
+- #172: `install` target missing from GNU Makefile.
 - #241: Signed left shifts, integer overflow invoke undefined behavior.
 - #270: Overflow of maximum stream size when `size_t` is 32 bits.
+- #310: `distutils` deprecated since Python 3.12.
+- #317: `zfpy.compress_numpy()` does not support broadcast or unaligned arrays,
+  which now cause `ValueError` to be raised.
+- #320: Incorrect handling of 1D contiguous arrays with 2^32 or more values.
+- #321: Header limits 1D arrays to 2^32 elements when 2^48 are supported.
+- #322: Incorrect handling of empty fields with all-zero dimensions.
+- #328: `compress_numpy` does not pass correct type to `zfp_stream_set_rate()`.
+- #333: Mark correct cache line dirty when using `ZFP_WITH_CACHE_TWOWAY`.
 
 ---
 

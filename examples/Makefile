@@ -1,5 +1,7 @@
 include ../Config
 
+.PHONY: all clean
+
 BINDIR = ../bin
 TARGETS = $(BINDIR)/array\
 	  $(BINDIR)/chunk\

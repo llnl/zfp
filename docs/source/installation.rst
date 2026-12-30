@@ -35,6 +35,8 @@ provides basic usage for some common package managers:
   +------------------+-----------------+--------------------------------------+
   | Fedora           | dnf             | ``sudo dnf install zfp``             |
   +------------------+-----------------+--------------------------------------+
+  | openSUSE         | zypper          | ``sudo zypper install zfp``          |
+  +------------------+-----------------+--------------------------------------+
   | Red Hat          | yum             | ``sudo yum install zfp``             |
   +------------------+-----------------+--------------------------------------+
   | Ubuntu           | apt             | ``sudo apt install zfp``             |
@@ -98,6 +100,14 @@ This builds |zfp| in release mode.  Replace 'Release' with 'Debug' to
 build |zfp| in debug mode.  See the instructions for Linux on how to
 change the cmake line to also build the example programs.
 
+Installing a CMake build, e.g., using ``make install``, places the |zfp|
+headers, libraries, CMake configuration files, and a ``pkg-config`` file,
+:file:`zfp.pc`, under the install prefix.  Build systems that do not use
+CMake may then obtain the compiler and linker flags needed to use |libzfp|
+via::
+
+    pkg-config --cflags --libs zfp
+
 
 .. _gnu_builds:
 
@@ -114,6 +124,20 @@ This builds |libzfp| as a static library as well as the |zfp|
 command-line utility.  To enable OpenMP parallel compression, type::
 
     gmake ZFP_WITH_OPENMP=1
+
+To install the include files and binaries, type::
+
+    gmake install
+
+The main ``Makefile`` also supports specifying the installation directory via
+`PREFIX <https://www.gnu.org/software/make/manual/html_node/Directory-Variables.html>`__
+and, for staged installations,
+`DESTDIR <https://www.gnu.org/software/make/manual/html_node/DESTDIR.html>`__,
+e.g.::
+
+    gmake install DESTDIR=/tmp/stage PREFIX=/usr/local
+
+which installs zfp under `/tmp/stage/usr/local`.
 
 .. note::
   GNU builds expose only limited functionality of |zfp|.  For instance,
@@ -472,12 +496,14 @@ versions:
 
 * Python: Python 2.7 & Python 3.5
 * Cython: 0.22
-* NumPy: 1.8.0
+* NumPy: 1.13.3
 
 The necessary dependencies can be installed using ``pip`` and the |zfp|
 :file:`requirements.txt`::
 
   pip install -r $ZFP_ROOT/python/requirements.txt
+
+where ``$ZFP_ROOT`` is the path to the |zfp| top-level directory.
 
 Fortran
 ^^^^^^^

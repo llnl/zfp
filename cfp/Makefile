@@ -1,5 +1,7 @@
 include ../Config
 
+.PHONY: clean shared static
+
 LIBDIR = ../lib
 TARGETS = $(LIBDIR)/libcfp.a $(LIBDIR)/libcfp.so
 OBJECTS = cfp.o

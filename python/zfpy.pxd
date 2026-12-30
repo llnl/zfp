@@ -67,6 +67,7 @@ cdef extern from "zfp.h":
     zfp_field* zfp_field_3d(void* pointer, zfp_type, size_t nx, size_t ny, size_t nz)
     zfp_field* zfp_field_4d(void* pointer, zfp_type, size_t nx, size_t ny, size_t nz, size_t nw)
     void zfp_field_free(zfp_field* field)
+    zfp_type zfp_field_type(const zfp_field* field)
     zfp_bool zfp_field_stride(const zfp_field* field, ptrdiff_t* stride)
     void zfp_field_set_pointer(zfp_field* field, void* pointer) nogil
     zfp_type zfp_field_set_type(zfp_field* field, zfp_type type)

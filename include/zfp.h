@@ -250,7 +250,7 @@ zfp_stream_set_reversible(
 );
 
 /* set size in compressed bits/scalar (fixed-rate mode) */
-double                /* actual rate in compressed bits/scalar */
+double                /* actual rate in compressed bits/scalar; 0 on failure */
 zfp_stream_set_rate(
   zfp_stream* stream, /* compressed stream */
   double rate,        /* desired rate in compressed bits/scalar */

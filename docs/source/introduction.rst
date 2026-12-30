@@ -66,7 +66,7 @@ Conda (both `C/C++ <https://anaconda.org/conda-forge/zfp>`__ and
 `vcpkg <https://vcpkg.io/en/package/zfp.html>`__.
 `Linux packages <https://repology.org/project/zfp/versions>`__ are available
 for several distributions and may be installed, for example, using ``apt``,
-``dnf``, and ``yum``.  See :ref:`package_managers`.
+``dnf``, ``yum``, and ``zypper``.  See :ref:`package_managers`.
 
 
 .. _app-support:

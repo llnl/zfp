@@ -1,8 +1,10 @@
 ZFP
 ===
-[![GitHub Actions Test Status](https://github.com/LLNL/zfp/actions/workflows/tests.yml/badge.svg)](https://github.com/LLNL/zfp/actions/workflows/tests.yml)
+[![GitHub Actions Test Status](https://github.com/llnl/zfp/actions/workflows/tests.yml/badge.svg)](https://github.com/llnl/zfp/actions/workflows/tests.yml)
 [![Documentation Status](https://readthedocs.org/projects/zfp/badge/?version=release1.0.1)](https://zfp.readthedocs.io/en/release1.0.1/)
-[![Code Coverage](https://codecov.io/gh/LLNL/zfp/branch/develop/graph/badge.svg?token=jqvMVvgRQ9)](https://codecov.io/gh/LLNL/zfp)
+[![Code Coverage](https://codecov.io/gh/llnl/zfp/branch/develop/graph/badge.svg?token=jqvMVvgRQ9)](https://codecov.io/gh/llnl/zfp)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24986662.svg)](https://doi.org/10.5281/zenodo.24986662)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16409/badge)](https://www.bestpractices.dev/projects/16409)
 [![R&D100 - Winner](https://img.shields.io/badge/R%26D100-Winner-gold)](https://www.rdworldonline.com/rd-100-winners-for-2023-are-announced-2/)
 
 zfp is a compressed format for representing multidimensional floating-point
@@ -30,7 +32,7 @@ Quick Start
 
 To download zfp, type:
 
-    git clone https://github.com/LLNL/zfp.git
+    git clone https://github.com/llnl/zfp.git
 
 zfp may be built using either [CMake](https://cmake.org/) or
 [GNU make](https://www.gnu.org/software/make/).  To use CMake, type:
@@ -57,8 +59,8 @@ Note: GNU builds are less flexible and do not support all available features,
 e.g., CUDA support.
 
 Finally, zfp may also be installed using package managers such as `apt`,
-`brew`, `conda`, `dnf`, `pacman`, `pip`, `port`, `spack`, `vcpkg`, and
-`yum`.  For further installation instructions, please consult the
+`brew`, `conda`, `dnf`, `pacman`, `pip`, `port`, `spack`, `vcpkg`, `yum`,
+and `zypper`.  For further installation instructions, please consult the
 [documentation](https://zfp.readthedocs.io/en/latest/installation.html).
 For examples of how to call the C library and use the C++ array classes,
 see the [examples](https://zfp.readthedocs.io/en/latest/examples.html)
@@ -84,7 +86,7 @@ Authors
 
 zfp was originally developed by [Peter Lindstrom](https://people.llnl.gov/pl)
 at [Lawrence Livermore National Laboratory](https://www.llnl.gov/).  Please
-see the [Contributors Page](https://github.com/LLNL/zfp/graphs/contributors)
+see the [Contributors Page](https://github.com/llnl/zfp/graphs/contributors)
 for a full list of contributors.
 
 ### Citing zfp
