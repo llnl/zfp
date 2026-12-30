@@ -264,6 +264,38 @@ cdef _set_compression_mode(
     else:
         zfp_stream_set_reversible(stream)
 
+cdef _set_field_strides(zfp_field* field, np.ndarray arr):
+    # Set the zfp field strides (in elements) from the strides of arr.  Zero
+    # strides mean "contiguous" to zfp, and zfp strides must be whole elements,
+    # so reject layouts zfp cannot describe.
+    cdef int ndim = arr.ndim
+    cdef int i
+    for i in range(ndim):
+        if arr.shape[i] > 1 and arr.strides[i] == 0:
+            raise ValueError(
+                "Output arrays with zero strides, such as broadcast views, are "
+                "not supported"
+            )
+        if arr.shape[i] > 1 and arr.strides[i] % arr.itemsize != 0:
+            raise ValueError(
+                "Output arrays with strides that are not a multiple of the "
+                "item size are not supported"
+            )
+    if not arr.flags.aligned:
+        raise ValueError("Unaligned output arrays are not supported")
+
+    strides = [arr.strides[i] // arr.itemsize for i in range(ndim)]
+    if ndim == 1:
+        zfp_field_set_stride_1d(field, strides[0])
+    elif ndim == 2:
+        zfp_field_set_stride_2d(field, strides[1], strides[0])
+    elif ndim == 3:
+        zfp_field_set_stride_3d(field, strides[2], strides[1], strides[0])
+    elif ndim == 4:
+        zfp_field_set_stride_4d(field, strides[3], strides[2], strides[1], strides[0])
+    else:
+        raise RuntimeError("Greater than 4 dimensions not supported")
+
 cdef _validate_4d_list(in_list, list_name):
     # Validate that the input list is either a valid list for strides or shape
     # Specifically, check it is a list and the length is > 0 and <= 4
@@ -353,6 +385,10 @@ cpdef np.ndarray _decompress(
                             user_shape
                         )
                     )
+
+                # decompress through the strides of out, which need not be
+                # C-contiguous (e.g., Fortran order, transposes, or slices)
+                _set_field_strides(field, out)
             else:
                 output = np.frombuffer(out, dtype=dtype)
                 output = output.reshape(shape)

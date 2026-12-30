@@ -150,6 +150,46 @@ class TestNumpy(unittest.TestCase):
             )
             self.assertIsNone(np.testing.assert_array_equal(decompressed_array, random_array))
 
+    def test_advanced_decompression_strided_out(self):
+        # out arrays that are not C-contiguous must be written through their
+        # strides rather than as if they were C-contiguous
+        for dimensions in range(1, 5):
+            shape = tuple(range(2, 2 + dimensions))
+            random_array = np.random.rand(*shape)
+            compressed_array = zfpy.compress_numpy(
+                random_array,
+                write_header=False,
+            )
+            ztype = zfpy.dtype_to_ztype(random_array.dtype)
+            sliced = np.zeros(tuple(2 * n for n in shape))
+            padded = np.zeros(tuple(2 * n for n in shape))
+            for out in [
+                    np.empty(shape, order='F'),
+                    np.empty(shape[::-1]).T,
+                    sliced[tuple(slice(None, None, 2) for n in shape)],
+                    padded[tuple(slice(n - 1, None, -1) for n in shape)],
+            ]:
+                result = zfpy._decompress(
+                    compressed_array,
+                    ztype,
+                    shape,
+                    out=out,
+                )
+                self.assertIsNone(np.testing.assert_array_equal(out, random_array))
+                self.assertIsNone(np.testing.assert_array_equal(result, random_array))
+            # only the elements of the reversed view may be written
+            padded[tuple(slice(0, n) for n in shape)] = 0
+            self.assertEqual(np.count_nonzero(padded), 0)
+            # zero strides cannot be described to zfp
+            zero = np.lib.stride_tricks.as_strided(
+                np.zeros(shape[-1]),
+                shape=shape,
+                strides=(0,) * (dimensions - 1) + (8,),
+            )
+            if dimensions > 1:
+                with self.assertRaises(ValueError):
+                    zfpy._decompress(compressed_array, ztype, shape, out=zero)
+
     def test_zero_strides(self):
         # broadcast views have zero strides, which zfp reads as "contiguous"
         x = np.random.rand(16)
