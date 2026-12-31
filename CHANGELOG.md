@@ -31,6 +31,9 @@ Change Log
 - #322: Incorrect handling of empty fields with all-zero dimensions.
 - #328: `compress_numpy` does not pass correct type to `zfp_stream_set_rate()`.
 - #333: Mark correct cache line dirty when using `ZFP_WITH_CACHE_TWOWAY`.
+- #341: `zfpy.header()` reports `minbits` as `maxbits`, `zfpy._decompress()`
+  writes to read-only `out` buffers, and `zfpy.compress_numpy()` leaks memory
+  when the compression mode cannot be set.
 
 ---
 

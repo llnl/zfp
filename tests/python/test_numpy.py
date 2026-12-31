@@ -181,6 +181,42 @@ class TestNumpy(unittest.TestCase):
         with self.assertRaises(ValueError):
             zfpy.compress_numpy(unaligned)
 
+    def test_header_expert_params(self):
+        array = np.random.rand(16, 16)
+        # fixed rate: minbits == maxbits == rate * block size
+        expert = zfpy.header(zfpy.compress_numpy(array, rate=8))["config"]["expert"]
+        self.assertEqual(expert["minbits"], 8 * 4 ** 2)
+        self.assertEqual(expert["maxbits"], 8 * 4 ** 2)
+        # other modes: maxbits is not constrained
+        for kwargs in [dict(precision=12), dict(tolerance=1e-3), {}]:
+            expert = zfpy.header(zfpy.compress_numpy(array, **kwargs))["config"]["expert"]
+            self.assertEqual(expert["minbits"], 1)
+            self.assertEqual(expert["maxbits"], 16658)
+
+    def test_invalid_rate(self):
+        # zfp_stream_set_rate() fails for rate 0 on integer arrays
+        array = np.zeros((16, 16), dtype=np.int32)
+        for i in range(10):
+            with self.assertRaises(ValueError):
+                zfpy.compress_numpy(array, rate=0)
+        self.lossless_round_trip(array)
+
+    def test_advanced_decompression_read_only_out(self):
+        array = np.arange(16, dtype=np.float64)
+        compressed_array = zfpy.compress_numpy(array, write_header=False)
+        ztype = zfpy.dtype_to_ztype(array.dtype)
+        # immutable buffer
+        out = bytes(array.nbytes)
+        with self.assertRaises(ValueError):
+            zfpy._decompress(compressed_array, ztype, array.shape, out=out)
+        self.assertEqual(out, bytes(array.nbytes))
+        # read-only ndarray
+        out = np.zeros_like(array)
+        out.flags.writeable = False
+        with self.assertRaises(ValueError):
+            zfpy._decompress(compressed_array, ztype, array.shape, out=out)
+        self.assertEqual(np.count_nonzero(out), 0)
+
     def test_utils(self):
         for ndims in range(1, 5):
             for ztype, ztype_str in [
