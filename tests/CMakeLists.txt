@@ -15,6 +15,14 @@ if(BUILD_TESTING OR BUILD_TESTING_FULL)
   target_compile_definitions(testviews PRIVATE ${zfp_compressed_array_defs})
   add_test(NAME testviews COMMAND testviews)
 
+  # zfp utility: check that data piped through stdin and stdout is not altered
+  if(BUILD_UTILITIES)
+    add_test(NAME zfpcmd-stdio
+      COMMAND ${CMAKE_COMMAND} -DZFPCMD=$<TARGET_FILE:zfpcmd>
+              -DWORKDIR=${CMAKE_CURRENT_BINARY_DIR}/zfpcmd-stdio
+              -P ${CMAKE_CURRENT_SOURCE_DIR}/zfpcmd-stdio.cmake)
+  endif()
+
   # zfp.pc: check that pkg-config can parse it and reports the zfp version
   find_package(PkgConfig QUIET)
   if(PKG_CONFIG_FOUND AND NOT WIN32)

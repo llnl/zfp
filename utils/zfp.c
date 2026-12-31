@@ -6,6 +6,10 @@
 #include <string.h>
 #include "zfp.h"
 #include "zfp/internal/zfp/macros.h"
+#ifdef _WIN32
+  #include <fcntl.h>
+  #include <io.h>
+#endif
 
 /*
 File I/O is done using the following combinations of i, o, s, and z:
@@ -25,6 +29,16 @@ The 7 major tasks to be accomplished are:
 - write uncompressed: o
 - compute stats:      s
 */
+
+/* put stdin or stdout in binary mode so raw data is not translated on Windows */
+static FILE*
+binary_stdio(FILE* file)
+{
+#ifdef _WIN32
+  _setmode(_fileno(file), _O_BINARY);
+#endif
+  return file;
+}
 
 /* compute and print reconstruction error */
 static void
@@ -375,7 +389,7 @@ int main(int argc, char* argv[])
   /* read uncompressed or compressed file */
   if (inpath) {
     /* read uncompressed input file */
-    FILE* file = !strcmp(inpath, "-") ? stdin : fopen(inpath, "rb");
+    FILE* file = !strcmp(inpath, "-") ? binary_stdio(stdin) : fopen(inpath, "rb");
     if (!file) {
       fprintf(stderr, "cannot open input file\n");
       return EXIT_FAILURE;
@@ -395,7 +409,7 @@ int main(int argc, char* argv[])
   }
   else {
     /* read compressed input file in increasingly large chunks */
-    FILE* file = !strcmp(zfppath, "-") ? stdin : fopen(zfppath, "rb");
+    FILE* file = !strcmp(zfppath, "-") ? binary_stdio(stdin) : fopen(zfppath, "rb");
     if (!file) {
       fprintf(stderr, "cannot open compressed file\n");
       return EXIT_FAILURE;
@@ -533,7 +547,7 @@ int main(int argc, char* argv[])
 
     /* optionally write compressed data */
     if (zfppath) {
-      FILE* file = !strcmp(zfppath, "-") ? stdout : fopen(zfppath, "wb");
+      FILE* file = !strcmp(zfppath, "-") ? binary_stdio(stdout) : fopen(zfppath, "wb");
       if (!file) {
         fprintf(stderr, "cannot create compressed file\n");
         return EXIT_FAILURE;
@@ -594,7 +608,7 @@ int main(int argc, char* argv[])
 
     /* optionally write reconstructed data */
     if (outpath) {
-      FILE* file = !strcmp(outpath, "-") ? stdout : fopen(outpath, "wb");
+      FILE* file = !strcmp(outpath, "-") ? binary_stdio(stdout) : fopen(outpath, "wb");
       if (!file) {
         fprintf(stderr, "cannot create output file\n");
         return EXIT_FAILURE;
