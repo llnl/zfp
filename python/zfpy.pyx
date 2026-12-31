@@ -182,13 +182,14 @@ cpdef bytes compress_numpy(
 
     cdef zfp_type ztype = zfp_field_type(field)
     cdef int ndim = arr.ndim
-    _set_compression_mode(stream, ztype, ndim, tolerance, rate, precision)
-
-    # Allocate space based on the maximum size potentially required by zfp to
-    # store the compressed array
+    cdef bitstream* bstream = NULL
     cdef bytes compress_str = None
-    cdef size_t maxsize = zfp_stream_maximum_size(stream, field)
+    cdef size_t maxsize
     try:
+        _set_compression_mode(stream, ztype, ndim, tolerance, rate, precision)
+        # Allocate space based on the maximum size potentially required by zfp
+        # to store the compressed array
+        maxsize = zfp_stream_maximum_size(stream, field)
         with Memory(maxsize) as data:
             bstream = stream_open(data, maxsize)
             zfp_stream_set_bit_stream(stream, bstream)
@@ -357,6 +358,8 @@ cpdef np.ndarray _decompress(
                 output = np.frombuffer(out, dtype=dtype)
                 output = output.reshape(shape)
 
+            if not output.flags.writeable:
+                raise ValueError("Out buffer is read-only")
             _decompress_with_user_array(field, stream, <void *>output.data)
 
     finally:
@@ -437,7 +440,7 @@ cpdef dict header(const uint8_t[::1] compressed_data):
                 "precision": int(zfp_stream_precision(stream)),
                 "expert": {
                     "minbits": int(minbits),
-                    "maxbits": int(minbits),
+                    "maxbits": int(maxbits),
                     "maxprec": int(maxprec),
                     "minexp": int(minexp),
                 },
